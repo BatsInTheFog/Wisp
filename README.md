@@ -14,6 +14,7 @@
   <a href="#the-build">The build</a> ·
   <a href="#what-she-does">What she does</a> ·
   <a href="#the-recorder">The recorder</a> ·
+  <a href="#user-manual">User manual</a> ·
   <a href="#how-it-fits-together">How it fits together</a> ·
   <a href="#hardware">Hardware</a> ·
   <a href="#repository-layout">Layout</a> ·
@@ -95,6 +96,85 @@ For notes too long for a voice turn (your own spoken notes, from a few minutes t
 - **Then filed for you.** An [n8n](https://n8n.io) workflow picks each recording up, transcribes
   it with Whisper, summarises it with a local LLM into a tidy note, files it in the right folder
   and sends a message saying it's done.
+
+## User manual
+
+Wisp has a touchscreen and two buttons on her right side: **BOOT** (upper) and **PWR** (lower).
+Her face is the home screen; everything below starts from there unless it says otherwise.
+
+### Talking to her
+
+| To | Do this |
+| --- | --- |
+| Talk | **Hold the screen** or **hold BOOT**, speak, then let go. She thinks, then answers out loud. |
+| Throw away what you're saying | While still holding, **swipe down** (or press **PWR**). |
+| Stop her mid-answer | **Swipe down** or press **PWR**. |
+| Hear the last answer again as text | **Swipe up**. Swipe up again to page through a long answer. |
+| Answer a yes/no question she asks | **Tap** for yes, **swipe down** for no. |
+| Start a fresh conversation | **Hold PWR for 2 seconds.** Hermes forgets the current thread and starts a new one. |
+
+### Moving around
+
+| To | Do this |
+| --- | --- |
+| See your Hermes sessions | **Swipe down** on her face. Swipe down again to close. |
+| Read the conversation as text | **Swipe left** on her face. **Drag** to scroll (it keeps gliding after you let go; a touch stops it). Close with **swipe left** again, or a **swipe down that starts at the very top** of the screen. |
+| Choose another Hermes profile | **Tap the name under her face** (shown only when Hermes offers more than one profile). |
+| Show the top and bottom bars | **Any swipe.** They hide again after a few seconds, leaving just her face. |
+| Go straight back to her face | **Press BOOT twice quickly.** |
+| Open settings | **Hold the title at the top for 1 second**, or **hold BOOT and PWR together for 1 second**. |
+| Power off | **Hold PWR for about 6 seconds** (the board's own power chip does this). Press PWR to turn her back on. |
+
+In the text conversation, holding the screen doesn't start talking, so you can scroll freely.
+
+### The recorder
+
+| To | Do this |
+| --- | --- |
+| Start recording | **Press BOOT three times quickly.** Recording starts at once. |
+| Pause / resume | **Tap the Pause button** (left). While paused, the timer blinks and the mic dims. |
+| Stop | **Hold the Stop button** (right) **for 1 second**, until its red ring fills. Letting go early keeps recording. |
+| Keep the recording | **Tap SAVE.** If you choose nothing for a minute, it's saved anyway. |
+| Throw it away | **Hold DELETE for 1 second**, until it fills. |
+| Leave the result screen early | **Tap** anywhere. |
+
+- Recordings of **6 seconds or less** are deleted on their own, so pocket presses and quick
+  demos never take up space or get uploaded.
+- While the recorder is open, talking to Hermes is off (the microphone is busy), and the
+  buttons only brighten the screen.
+- After about 30 seconds without a touch, the screen dims to save power. The first touch only
+  brightens it; it won't press a button.
+- If the battery reaches 5%, she stops and saves on her own.
+- After "Saved" she uploads the file: "Uploading..." with a percentage, then "Sent". Away from
+  Wi-Fi she says it will upload later, and does so by herself when she's back online. A small
+  line under her face shows how many recordings are waiting.
+
+### Resting and waking
+
+Left alone, she settles down in steps, and wakes at once when you need her:
+
+| After | On battery | On USB power | What happens |
+| --- | --- | --- | --- |
+| Resting | 30 s | 1 min | She moves more slowly and calmly. |
+| Dozing | 2 min | 10 min | She falls asleep (eyes closed, dim face). |
+| Screen off | 5 min | 30 min | The screen turns off; she stays connected and can still be reached. |
+
+She never rests while she's listening, thinking, talking, or recording. **To wake her:** touch
+the screen, press either button, or pick her up. When she's dozing or her screen is off, the
+touch or press that wakes her only wakes her, so it can't start talking or a recording by accident. Waking from a doze plays a short
+wake-up animation. A message from Hermes wakes her too.
+
+### Setting her up
+
+| To | Do this |
+| --- | --- |
+| Join a new Wi-Fi network | Open **settings → Wi-Fi setup**. She shows a QR code: scan it with your phone, which joins her temporary network and opens a setup page. Enter the network's name and password and save. She keeps up to **5 networks** and tries them in order. |
+| Change volume or brightness | In **settings**, drag the slider on the row. |
+| Check the mic, speaker, screen or touch | **Settings** has a check for each. |
+| Change when she rests | **Settings → idle timer**; finer control over USB (`set rest_after`, `doze_after`, `off_after`). |
+
+Over USB, the tools in [`tools/`](tools) set the Wi-Fi password, Tailscale and the upload
+settings at hidden prompts, so they're never printed or saved in this repository.
 
 ## How it fits together
 
